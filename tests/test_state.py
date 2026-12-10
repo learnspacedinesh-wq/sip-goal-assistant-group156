@@ -1,4 +1,4 @@
-"""Unit tests for dialogue state, dependency invalidation and validation (Member 2)."""
+"""Unit tests for dialogue state, dependency invalidation and validation."""
 import json
 
 from sip_assistant import config
