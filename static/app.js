@@ -38,7 +38,7 @@ function renderState(data) {
 async function send(text) {
   addMessage(text, "user");
   try {
-    const res = await fetch("/api/chat", {
+    const res = await fetch("api/chat", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ session_id: sessionId, message: text })
     });
@@ -65,7 +65,7 @@ document.querySelectorAll("#suggestions button").forEach(b =>
   b.addEventListener("click", () => send(b.textContent)));
 
 document.getElementById("reset").addEventListener("click", async () => {
-  await fetch("/api/reset", { method: "POST", headers: { "Content-Type": "application/json" },
+  await fetch("api/reset", { method: "POST", headers: { "Content-Type": "application/json" },
                               body: JSON.stringify({ session_id: sessionId }) });
   sessionStorage.removeItem("sip_session");
   sessionId = null;
