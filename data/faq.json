@@ -1,0 +1,65 @@
+{
+  "_note": "Sample SIP knowledge base written by Group 156 for retrieval. Each answer is cited by its id in replies. General education only, not investment advice.",
+  "articles": [
+    {
+      "id": "KB-01",
+      "title": "What is a SIP?",
+      "question": "what is a sip systematic investment plan how does sip work meaning",
+      "answer": "A Systematic Investment Plan (SIP) invests a fixed amount in a mutual fund on a fixed date every month. Each instalment buys units at that day's price, so you buy more units when prices are low and fewer when they are high (rupee-cost averaging)."
+    },
+    {
+      "id": "KB-02",
+      "title": "How is the corpus projected?",
+      "question": "how do you calculate corpus projection formula future value maturity amount how computed",
+      "answer": "The projection uses the future-value formula for a monthly SIP paid at the start of each month: FV = P x [((1 + i)^n - 1) / i] x (1 + i), where P is the monthly amount, i is the annual sample rate divided by 12, and n is the number of months."
+    },
+    {
+      "id": "KB-03",
+      "title": "Are returns guaranteed?",
+      "question": "are returns guaranteed assured fixed return safe will i surely get this amount",
+      "answer": "No. Mutual fund returns are market-linked and not guaranteed. The rates used here (7%, 10% and 12% p.a. by risk profile) are sample assumptions for illustration only."
+    },
+    {
+      "id": "KB-04",
+      "title": "Minimum SIP amount and debit date",
+      "question": "minimum sip amount lowest amount how much minimum debit date which date allowed",
+      "answer": "In this assistant the minimum SIP is Rs 500 per month (some funds need Rs 1,000) and the maximum is Rs 10,00,000. The debit date can be any day from the 1st to the 28th of the month."
+    },
+    {
+      "id": "KB-05",
+      "title": "Risk profiles",
+      "question": "what is risk profile conservative moderate aggressive difference which risk level",
+      "answer": "Conservative profiles hold mainly debt funds (sample rate 7% p.a.), moderate profiles mix debt, hybrid and large-cap or index equity (10% p.a.), and aggressive profiles can hold all equity categories (12% p.a.). Shorter goals usually suit lower-risk profiles."
+    },
+    {
+      "id": "KB-06",
+      "title": "Why equity needs a longer horizon",
+      "question": "why can't i choose equity fund for short horizon short term equity not allowed suitability",
+      "answer": "Equity funds can fall sharply in the short term, so each fund in the catalog has a minimum suggested horizon (for example 5 years for large-cap and index funds). The assistant will not set up a SIP in a fund whose minimum horizon is longer than your goal horizon."
+    },
+    {
+      "id": "KB-07",
+      "title": "Changing or modifying a SIP",
+      "question": "can i change modify increase decrease sip amount change date later update existing sip",
+      "answer": "Yes. You can change the monthly amount or the debit date of an existing SIP by giving its SIP ID or your investor ID. The assistant shows the revised projection and asks for confirmation before submitting the change."
+    },
+    {
+      "id": "KB-08",
+      "title": "KYC requirement",
+      "question": "what is kyc why kyc needed kyc pending cannot invest verification",
+      "answer": "A verified KYC (Know Your Customer) record is required before a new SIP can be registered. If your KYC is pending, you can still plan a goal here, but the SIP set-up step will be blocked."
+    },
+    {
+      "id": "KB-09",
+      "title": "Inflation and real value",
+      "question": "inflation real value today's money purchasing power what will it be worth",
+      "answer": "Prices rise over time, so a future corpus buys less than the same amount today. The assistant also shows the corpus in today's money using a sample inflation rate of 6% p.a."
+    },
+    {
+      "id": "KB-10",
+      "title": "Step-up and lump sum",
+      "question": "step up sip annual increase top up lump sum one time investment",
+      "answer": "Step-up SIPs and lump-sum investments are not supported in this version of the assistant. You can approximate a step-up by modifying the SIP amount later."
+    }
+  ]
+}
