@@ -1,4 +1,4 @@
-"""Financial projection engine (Member 3)."""
+"""Financial projection engine."""
 from .projection import (Projection, ScenarioResult, months_to_reach, project, real_value,
                          required_monthly, sip_future_value)
 

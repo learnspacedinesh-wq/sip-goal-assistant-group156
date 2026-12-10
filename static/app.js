@@ -1,4 +1,4 @@
-// Front-end for the SIP Goal Planning Assistant (Member 4).
+// Front-end for the SIP Goal Planning Assistant.
 // Talks to the Flask JSON API and renders the dialogue state beside the chat.
 let sessionId = sessionStorage.getItem("sip_session") || null;
 const chat = document.getElementById("chat");

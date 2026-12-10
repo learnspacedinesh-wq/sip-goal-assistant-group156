@@ -1,4 +1,4 @@
-"""Choose the intent confidence threshold with 5-fold CV on the TRAINING set only (Member 1).
+"""Choose the intent confidence threshold with 5-fold CV on the TRAINING set only.
 
     python -m evaluation.threshold_cv
 

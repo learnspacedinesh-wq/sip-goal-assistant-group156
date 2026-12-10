@@ -1,4 +1,4 @@
-"""SIP projection engine (Member 3).
+"""SIP projection engine.
 
 Pure functions, no I/O, so they are easy to unit-test against hand-worked
 examples.

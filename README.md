@@ -88,13 +88,13 @@ Synthetic IDs: investors `INV1001` (verified), `INV1002` (verified, owns SIP1000
 
 ```text
 sip_assistant/
-  nlu/            preprocess.py, intent.py, entities.py, retriever.py       (Member 1)
-  dialogue/       state.py, validators.py, manager.py                       (Member 2)
-  engine/         projection.py                                             (Member 3)
-  services/       fund_catalog.py, investor_service.py, sip_service.py      (Member 3)
-  response/       templates.py, formatter.py                                (Member 4)
-  assistant.py, session_store.py, __main__.py (CLI), config.py              (Member 4)
-app.py, templates/, static/        Flask web UI + REST API                  (Member 4)
+  nlu/            preprocess.py, intent.py, entities.py, retriever.py       (Phani)
+  dialogue/       state.py, validators.py, manager.py                       (Narendra)
+  engine/         projection.py                                             (Murali)
+  services/       fund_catalog.py, investor_service.py, sip_service.py      (Murali)
+  response/       templates.py, formatter.py                                (Dinesh)
+  assistant.py, session_store.py, __main__.py (CLI), config.py              (Dinesh)
+app.py, templates/, static/        Flask web UI + REST API                  (Dinesh)
 data/            synthetic funds, investors, rules, sample returns, KB, seed SIPs, NLU data
 evaluation/      scenarios.py (single source of test scenarios), run_eval.py, threshold_cv.py
 tests/           pytest: projection, NLU, state, services, API, end-to-end scenarios
@@ -123,10 +123,10 @@ Copy `.env.example` to `.env`. No secrets are required. Useful variables: `SIP_T
 
 | Member | Registration No. | Module owned |
 |---|---|---|
-| Member 1: *name* | *reg no* | NLU: preprocessing, intent classifier, entity extraction, FAQ retriever |
-| Member 2: *name* | *reg no* | Dialogue state, dependency-based corrections, validation, dialogue policy |
-| Member 3: *name* | *reg no* | Projection engine and mock services (catalog, investor, SIP write + failure injection) |
-| Member 4: *name* | *reg no* | Response generation, CLI / web / API, session persistence, tests and evaluation |
+| Phani | *reg no* | NLU: preprocessing, intent classifier, entity extraction, FAQ retriever |
+| Narendra | *reg no* | Dialogue state, dependency-based corrections, validation, dialogue policy |
+| Murali | *reg no* | Projection engine and mock services (catalog, investor, SIP write + failure injection) |
+| Dinesh | *reg no* | Response generation, CLI / web / API, session persistence, tests and evaluation |
 
 See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the detailed file/function ownership.
 

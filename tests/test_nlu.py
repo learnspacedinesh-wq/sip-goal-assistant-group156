@@ -1,4 +1,4 @@
-"""Unit tests for preprocessing, entity extraction and intent classification (Member 1)."""
+"""Unit tests for preprocessing, entity extraction and intent classification."""
 import json
 from datetime import date
 

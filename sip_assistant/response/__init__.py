@@ -1,4 +1,4 @@
-"""Response generation helpers (Member 4)."""
+"""Response generation helpers."""
 from . import templates
 from .formatter import format_horizon, indian_grouping, inr, inr_short, ordinal
 

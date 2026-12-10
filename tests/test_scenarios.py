@@ -1,4 +1,4 @@
-"""End-to-end conversation tests: the 5 use cases + negative/edge scenarios (Member 4).
+"""End-to-end conversation tests: the 5 use cases + negative/edge scenarios.
 
 The scenarios themselves live in evaluation/scenarios.py so the report's test
 table is generated from exactly what is tested here.

@@ -1,4 +1,4 @@
-"""State persistence (Member 4).
+"""State persistence.
 
 The full dialogue state is written to runtime/sessions/<session_id>.json after
 every turn, so a conversation can be resumed after a restart

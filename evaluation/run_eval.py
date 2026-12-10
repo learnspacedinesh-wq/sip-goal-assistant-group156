@@ -1,4 +1,4 @@
-"""Evaluation harness (Member 4, metrics designed with all members).
+"""Evaluation harness.
 
     python -m evaluation.run_eval            # writes results/ and docs/figures/
 

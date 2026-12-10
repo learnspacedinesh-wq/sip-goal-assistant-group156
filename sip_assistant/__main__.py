@@ -1,4 +1,4 @@
-"""Command-line chat interface (Member 4).
+"""Command-line chat interface.
 
     python -m sip_assistant                    # new session
     python -m sip_assistant --session demo1    # resume / name a session

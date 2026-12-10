@@ -1,4 +1,4 @@
-"""Unit tests for the mock back-end services (Member 3)."""
+"""Unit tests for the mock back-end services."""
 from datetime import date
 
 import pytest

@@ -1,4 +1,4 @@
-"""Rule-based slot / entity extraction (Member 1).
+"""Rule-based slot / entity extraction.
 
 Design: extraction runs in a fixed order and *masks* each matched span, so a
 number is never claimed twice (e.g. "2036" in "by 2036" is a horizon, not an

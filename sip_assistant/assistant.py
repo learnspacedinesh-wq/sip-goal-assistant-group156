@@ -1,4 +1,4 @@
-"""Public facade that wires all modules together (Member 4).
+"""Public facade that wires all modules together.
 
     from sip_assistant import SIPAssistant
     bot = SIPAssistant()

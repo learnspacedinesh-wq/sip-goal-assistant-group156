@@ -1,4 +1,4 @@
-"""Smoke tests for the Flask API (Member 4)."""
+"""Smoke tests for the Flask API."""
 import pytest
 
 

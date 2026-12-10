@@ -1,4 +1,4 @@
-"""Template-based response generation (Member 4).
+"""Template-based response generation.
 
 Why templates and not free generation? In a financial assistant every figure
 shown to the user must come from the projection engine or a service record.

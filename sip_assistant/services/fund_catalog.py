@@ -1,4 +1,4 @@
-"""Mock fund-catalog lookup service (Member 3).
+"""Mock fund-catalog lookup service.
 
 Read-only. Answers three questions for the dialogue manager:
   * get(fund_id)                       -> fund record or NotFoundError

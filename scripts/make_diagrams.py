@@ -52,9 +52,9 @@ def canvas(w, h):
 
 
 def legend_members(ax, x, y):
-    for i, (fill, label) in enumerate([(M1, "Member 1 - NLU"), (M2, "Member 2 - Dialogue state & policy"),
-                                       (M3, "Member 3 - Projection engine & mock services"),
-                                       (M4, "Member 4 - Interfaces, response, persistence, evaluation")]):
+    for i, (fill, label) in enumerate([(M1, "Phani - NLU"), (M2, "Narendra - Dialogue state & policy"),
+                                       (M3, "Murali - Projection engine & mock services"),
+                                       (M4, "Dinesh - Interfaces, response, persistence, evaluation")]):
         ax.add_patch(FancyBboxPatch((x, y - i * 0.32), 0.3, 0.2, boxstyle="round,pad=0.01", fc=fill, ec=EDGE))
         ax.text(x + 0.42, y - i * 0.32 + 0.1, label, fontsize=7.5, va="center", color=INK)
 
