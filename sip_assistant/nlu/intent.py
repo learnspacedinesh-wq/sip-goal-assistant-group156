@@ -1,4 +1,4 @@
-"""Hybrid intent classifier (Member 1).
+"""Hybrid intent classifier.
 
 Stage 1 - high-precision rules for short, closed-class replies (yes / no /
           restart / greet / bye). These are where a statistical model trained

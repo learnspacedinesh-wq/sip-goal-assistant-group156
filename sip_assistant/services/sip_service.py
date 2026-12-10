@@ -1,4 +1,4 @@
-"""Mock SIP registration back-end (Member 3).
+"""Mock SIP registration back-end.
 
 This is the 'write' service. It persists SIPs to runtime/sip_store.json and
 appends every call to runtime/sip_audit.jsonl, so any SIP id the assistant

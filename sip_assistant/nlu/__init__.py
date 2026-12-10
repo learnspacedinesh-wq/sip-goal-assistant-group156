@@ -1,4 +1,4 @@
-"""NLU pipeline: preprocessing -> intent -> entities (Member 1)."""
+"""NLU pipeline: preprocessing -> intent -> entities."""
 from __future__ import annotations
 
 from dataclasses import dataclass

@@ -1,4 +1,4 @@
-"""Small TF-IDF retriever over the sample SIP knowledge base (Member 1).
+"""Small TF-IDF retriever over the sample SIP knowledge base.
 
 Used for FAQ-style questions ("are returns guaranteed?"). Every answer is
 returned together with its article id so the reply can cite the source

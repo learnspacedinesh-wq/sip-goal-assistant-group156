@@ -1,4 +1,4 @@
-"""Input preprocessing (Member 1).
+"""Input preprocessing.
 
 Turns raw user text into a normalised string that the entity extractor and
 the intent classifier can rely on:

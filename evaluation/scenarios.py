@@ -1,4 +1,4 @@
-"""Scenario test definitions - single source of truth (Member 4).
+"""Scenario test definitions - single source of truth.
 
 Both `pytest tests/test_scenarios.py` and `python -m evaluation.run_eval` run
 these same scenarios, so the test table in the report is produced from exactly

@@ -1,4 +1,4 @@
-"""Mock back-end services (Member 3)."""
+"""Mock back-end services."""
 from .errors import NotFoundError, ServiceError, ServiceUnavailableError
 from .fund_catalog import FundCatalogService
 from .investor_service import InvestorService

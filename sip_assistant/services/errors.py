@@ -1,4 +1,4 @@
-"""Exceptions raised by the mock back-end services (Member 3)."""
+"""Exceptions raised by the mock back-end services."""
 
 
 class ServiceError(Exception):

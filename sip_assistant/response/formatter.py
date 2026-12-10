@@ -1,4 +1,4 @@
-"""Number formatting helpers for Indian users (Member 4)."""
+"""Number formatting helpers for Indian users."""
 from __future__ import annotations
 
 

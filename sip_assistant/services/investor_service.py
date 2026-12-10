@@ -1,4 +1,4 @@
-"""Mock investor lookup service (Member 3). Read-only, synthetic data only."""
+"""Mock investor lookup service. Read-only, synthetic data only."""
 from __future__ import annotations
 
 import json

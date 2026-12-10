@@ -1,4 +1,4 @@
-"""Unit tests for the projection engine (Member 3)."""
+"""Unit tests for the projection engine."""
 import pytest
 
 from sip_assistant.engine import months_to_reach, project, real_value, required_monthly, sip_future_value

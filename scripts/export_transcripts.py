@@ -1,4 +1,4 @@
-"""Run every scenario once and save its real transcript as Markdown (Member 4).
+"""Run every scenario once and save its real transcript as Markdown.
 
     python -m scripts.export_transcripts     ->  docs/transcripts/<ID>.md + ALL_TRANSCRIPTS.md
 """

@@ -1,4 +1,4 @@
-"""Web chat UI + JSON API for the SIP Goal Planning Assistant (Member 4).
+"""Web chat UI + JSON API for the SIP Goal Planning Assistant.
 
     python app.py                       -> http://127.0.0.1:5000
     POST /api/chat   {"session_id": "...", "message": "..."}  -> reply, intent, entities, state
