@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIP Goal Planning Assistant - Group 156</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div>
+    <h1>SIP Goal Planning Assistant</h1>
+    <p>Conversational AI - Assignment 1 - Group 156 &middot; synthetic data &amp; mock services only</p>
+  </div>
+  <button id="reset" title="Clear the conversation">Start over</button>
+</header>
+<main>
+  <section id="chat-panel">
+    <div id="chat" aria-live="polite"></div>
+    <div id="suggestions">
+      <button>I want to save 25 lakh for my daughter's education in 12 years, I can invest 8000 a month</button>
+      <button>Plan for retirement</button>
+      <button>Make it 15 years instead</button>
+      <button>Increase my SIP</button>
+      <button>Are returns guaranteed?</button>
+    </div>
+    <form id="composer">
+      <input id="message" autocomplete="off" placeholder="Type your message..." maxlength="1000">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+  <aside id="state-panel">
+    <h2>Dialogue state</h2>
+    <table id="slots"></table>
+    <h2>Last turn (NLU)</h2>
+    <pre id="debug">-</pre>
+  </aside>
+</main>
+<script>
+const greeting = {{ greeting|tojson }};
+</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
