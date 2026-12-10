@@ -123,10 +123,10 @@ Copy `.env.example` to `.env`. No secrets are required. Useful variables: `SIP_T
 
 | Member | Registration No. | Module owned |
 |---|---|---|
-| Phani | *reg no* | NLU: preprocessing, intent classifier, entity extraction, FAQ retriever |
-| Narendra | *reg no* | Dialogue state, dependency-based corrections, validation, dialogue policy |
-| Murali | *reg no* | Projection engine and mock services (catalog, investor, SIP write + failure injection) |
-| Dinesh | *reg no* | Response generation, CLI / web / API, session persistence, tests and evaluation |
+| Phani | 2025AB05070 | NLU: preprocessing, intent classifier, entity extraction, FAQ retriever |
+| Narendra | 2025AA05615 | Dialogue state, dependency-based corrections, validation, dialogue policy |
+| Murali | 2025AB05075 | Projection engine and mock services (catalog, investor, SIP write + failure injection) |
+| Dinesh | 2025aa05767 | Response generation, CLI / web / API, session persistence, tests and evaluation |
 
 See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the detailed file/function ownership.
 
