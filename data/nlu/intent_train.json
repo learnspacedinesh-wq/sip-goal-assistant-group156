@@ -1,0 +1,141 @@
+{
+  "_note": "Hand-written synthetic training utterances for the intent classifier (Group 156). Held-out test set is in data/eval/intent_test.json and has no overlap with this file.",
+  "plan_goal": [
+    "i want to plan for my retirement",
+    "help me plan a goal",
+    "i want to save for my child's education",
+    "how much will i have if i invest every month",
+    "i need to build a corpus for buying a house",
+    "plan an investment for my daughter's college",
+    "i want to save money for a car",
+    "can you project my corpus",
+    "calculate how much my sip will grow",
+    "i am saving for a vacation next year",
+    "want to create wealth over the long term",
+    "i need an emergency fund",
+    "help me reach 50 lakh for retirement",
+    "what corpus will i get if i put 5000 monthly for 10 years",
+    "i'd like to plan for my wedding expenses",
+    "start goal planning",
+    "plan my financial goal",
+    "how long will it take to reach my target",
+    "i want to accumulate money for higher studies",
+    "estimate the maturity value of my monthly investment",
+    "saving for a home down payment",
+    "goal based investment planning please"
+  ],
+  "setup_sip": [
+    "set up a sip",
+    "start a new sip for me",
+    "i want to start investing through sip",
+    "register this sip",
+    "open a sip in this fund",
+    "create a sip",
+    "let's set it up",
+    "i want to invest in the nifty index fund",
+    "begin a monthly sip",
+    "start the sip now",
+    "can you register a systematic investment plan",
+    "please set up the monthly investment",
+    "i'd like to start an sip in bluechip fund",
+    "go ahead and create my sip",
+    "invest in the flexi cap fund every month",
+    "start sip"
+  ],
+  "modify_sip": [
+    "i want to change my existing sip",
+    "increase my sip amount",
+    "modify my sip",
+    "reduce my sip to 3000",
+    "change the debit date of my sip",
+    "update my sip",
+    "i want to top up my current sip",
+    "can i change my sip date to the 15th",
+    "decrease the monthly amount of my sip",
+    "raise my existing sip",
+    "edit my sip details",
+    "change sip100045 amount",
+    "i want to increase my existing investment",
+    "lower my monthly sip"
+  ],
+  "view_sip": [
+    "show my sip",
+    "what is the status of my sip",
+    "show details of sip100045",
+    "list my sips",
+    "check my sip status",
+    "view my existing sips",
+    "which sips do i have",
+    "show my registered sip",
+    "tell me about my current sip",
+    "display sip details"
+  ],
+  "faq": [
+    "what is a sip",
+    "how does a sip work",
+    "are returns guaranteed",
+    "what is the minimum sip amount",
+    "how do you calculate the corpus",
+    "what is a risk profile",
+    "why can't i pick equity for a short goal",
+    "what is kyc",
+    "what about inflation",
+    "is my money safe",
+    "what does aggressive mean",
+    "which date can the sip be debited",
+    "can i change my sip later",
+    "do you support step up sip",
+    "what formula do you use",
+    "explain rupee cost averaging",
+    "what is the difference between conservative and moderate",
+    "will i surely get this amount"
+  ],
+  "affirm": [
+    "yes", "yes please", "sure", "ok", "okay", "confirm", "go ahead", "proceed",
+    "sounds good", "yep", "yeah do it", "that's correct", "correct", "please do",
+    "yes confirm it", "absolutely", "retry", "try again"
+  ],
+  "deny": [
+    "no", "nope", "not now", "cancel", "don't do it", "no thanks", "wait", "stop",
+    "do not submit", "no that's wrong", "not yet", "hold on", "cancel it"
+  ],
+  "restart": [
+    "start over", "restart", "reset", "let's begin again", "new plan", "clear everything",
+    "start from scratch", "reset the conversation"
+  ],
+  "greet": [
+    "hi", "hello", "hey", "good morning", "good evening", "namaste", "hi there", "hello assistant"
+  ],
+  "goodbye": [
+    "bye", "thanks bye", "that's all", "exit", "quit", "goodbye", "thank you that's all", "see you"
+  ],
+  "help": [
+    "help", "what can you do", "how do i use this", "what are your features", "options",
+    "how can you help me", "guide me"
+  ],
+  "inform": [
+    "10 years", "5000 per month", "retirement", "my investor id is inv1001", "25 lakh",
+    "on the 5th", "the second one", "moderate", "aggressive risk", "15k monthly for 12 years",
+    "around 2 crore target", "in 18 months", "inv1002", "the nifty one", "option 2",
+    "conservative please", "date 10", "for my son's education in 15 years",
+    "i can put 8000 every month", "by 2040"
+  ],
+  "out_of_scope": [
+    "which stock should i buy",
+    "tell me a joke",
+    "book a flight to delhi",
+    "what's the weather today",
+    "give me bitcoin tips",
+    "should i buy tesla shares",
+    "write me a poem",
+    "what is the capital of france",
+    "transfer money to my friend",
+    "apply for a home loan",
+    "can you guarantee 25 percent returns",
+    "what is the share price of reliance",
+    "help me with my income tax return filing",
+    "order a pizza",
+    "who won the cricket match",
+    "recommend a crypto coin"
+  ]
+}
