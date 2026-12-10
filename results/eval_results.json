@@ -1,0 +1,112 @@
+{
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "scikit_learn": "1.8.0",
+    "numpy": "2.3.4",
+    "matplotlib": "3.10.7",
+    "flask": "3.1.3",
+    "random_seed": 42,
+    "intent_threshold": 0.2,
+    "faq_min_score": 0.25,
+    "reference_date": "2026-12-09",
+    "repeats": 5,
+    "model": "TF-IDF(word 1-2g + char_wb 2-4g) + LogisticRegression(C=10)",
+    "quantization": "n/a (classical ML, CPU)",
+    "batch_size": "1 (one utterance per turn)"
+  },
+  "intent_model_train_ms": 137.98629999996592,
+  "intents": {
+    "n": 52,
+    "accuracy": 0.8846153846153846,
+    "macro_f1": 0.9275382736921199,
+    "model_only_accuracy": 0.9230769230769231,
+    "model_only_macro_f1": 0.9492942954481417,
+    "unsafe_errors": 4,
+    "safe_unknown_errors": 2,
+    "per_class_f1": {
+      "affirm": 1.0,
+      "deny": 1.0,
+      "faq": 0.833,
+      "goodbye": 1.0,
+      "greet": 1.0,
+      "help": 1.0,
+      "inform": 0.923,
+      "modify_sip": 1.0,
+      "out_of_scope": 0.444,
+      "plan_goal": 0.857,
+      "restart": 1.0,
+      "setup_sip": 1.0,
+      "view_sip": 1.0
+    },
+    "errors": [
+      {
+        "text": "what will 10000 a month become after 20 years",
+        "gold": "plan_goal",
+        "pred": "inform"
+      },
+      {
+        "text": "is the return fixed",
+        "gold": "faq",
+        "pred": "out_of_scope"
+      },
+      {
+        "text": "which share will double this year",
+        "gold": "out_of_scope",
+        "pred": "unknown"
+      },
+      {
+        "text": "what is the gold rate today",
+        "gold": "out_of_scope",
+        "pred": "faq"
+      },
+      {
+        "text": "pay my electricity bill",
+        "gold": "out_of_scope",
+        "pred": "plan_goal"
+      },
+      {
+        "text": "suggest some penny stocks",
+        "gold": "out_of_scope",
+        "pred": "unknown"
+      }
+    ]
+  },
+  "slots": {
+    "n_utterances": 18,
+    "n_slots": 41,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "exact_match": 1.0,
+    "per_slot_accuracy": {
+      "goal_type": 1.0,
+      "horizon_months": 1.0,
+      "investor_id": 1.0,
+      "monthly_amount": 1.0,
+      "risk_profile": 1.0,
+      "sip_day": 1.0,
+      "sip_id": 1.0,
+      "target_amount": 1.0
+    }
+  },
+  "projection": {
+    "cases": 500,
+    "max_relative_error": 1.2396862928355113e-14
+  },
+  "scenarios": {
+    "scenarios": 15,
+    "passed": 15,
+    "use_case_success": 5,
+    "success_claims": 3,
+    "claims_backed_by_store": 3,
+    "false_success_claims": 0,
+    "latency_ms": {
+      "turns_measured": 330,
+      "p50": 1.6082000000778862,
+      "p95": 2.306799999814757,
+      "max": 2.965300000141724,
+      "mean": 1.5204721212161199
+    }
+  }
+}
