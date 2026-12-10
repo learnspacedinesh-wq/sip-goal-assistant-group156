@@ -1,0 +1,33 @@
+{
+  "_note": "SYNTHETIC investor profiles. Names are invented; no real PII. Used only by the mock investor service.",
+  "investors": [
+    {
+      "investor_id": "INV1001",
+      "name": "Asha Verma",
+      "kyc_status": "verified",
+      "bank_mandate": "active",
+      "risk_profile_on_file": "moderate"
+    },
+    {
+      "investor_id": "INV1002",
+      "name": "Rohan Iyer",
+      "kyc_status": "verified",
+      "bank_mandate": "active",
+      "risk_profile_on_file": "aggressive"
+    },
+    {
+      "investor_id": "INV1003",
+      "name": "Meera Nair",
+      "kyc_status": "pending",
+      "bank_mandate": "not_registered",
+      "risk_profile_on_file": "conservative"
+    },
+    {
+      "investor_id": "INV1004",
+      "name": "Kabir Shah",
+      "kyc_status": "verified",
+      "bank_mandate": "active",
+      "risk_profile_on_file": "conservative"
+    }
+  ]
+}
