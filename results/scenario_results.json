@@ -1,0 +1,593 @@
+[
+  {
+    "id": "UC1",
+    "title": "Goal stated with several details in one message",
+    "category": "use-case",
+    "turns": 1,
+    "input": "I want to save 25 lakh for my daughter's education in 12 years, I can invest 8000 a month",
+    "expected": "All 4 details extracted in one turn; projection shown with gap analysis; moderate corpus equals formula value",
+    "actual": "4 slots in 1 turn: goal=child_education, target=2500000, horizon=144 m, monthly=8000; action=show_projection; moderate corpus=2229932.2 (formula 2229932.2)",
+    "result": "PASS",
+    "passes": "5/5",
+    "transcript": [
+      {
+        "user": "I want to save 25 lakh for my daughter's education in 12 years, I can invest 8000 a month",
+        "bot": "Projection for Child's education: ₹8,000/month for 12 years (total invested ₹11,52,000)\n  Scenario         Rate     Projected corpus      Today value*\n  Conservative     7.0%           ₹18,08,046         ₹8,98,543\n  Moderate        10.0%           ₹22,29,932        ₹11,08,208\n  Aggressive      12.0%           ₹25,78,017        ₹12,81,196\nTarget ₹25 lakh: reached only in the Aggressive scenario.\nAt 10.0% you would need about ₹8,969/month, or about 12 years 10 months at ₹8,000/month.\n  *Today value = projected corpus in today's money after 6% p.a. inflation [KB-09].\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nWould you like me to set up this SIP? (yes / no) - you can also change any detail first.",
+        "action": "show_projection",
+        "intent": "inform"
+      }
+    ]
+  },
+  {
+    "id": "UC2",
+    "title": "Multi-turn guided planning (missing details asked one by one)",
+    "category": "use-case",
+    "turns": 3,
+    "input": "I want to plan for my retirement | 20 years | 15k per month",
+    "expected": "Asks horizon, then monthly amount, then shows projection",
+    "actual": "actions=['ask:horizon_months', 'ask:monthly_amount', 'show_projection']; horizon=240 m, monthly=15000",
+    "result": "PASS",
+    "passes": "5/5",
+    "transcript": [
+      {
+        "user": "I want to plan for my retirement",
+        "bot": "Got it - goal: Retirement.\nIn how many years do you need this money? (e.g. '10 years' or 'by 2035')",
+        "action": "ask:horizon_months",
+        "intent": "plan_goal"
+      },
+      {
+        "user": "20 years",
+        "bot": "Got it - goal: Retirement, horizon: 20 years.\nHow much can you invest every month? (minimum ₹500)",
+        "action": "ask:monthly_amount",
+        "intent": "inform"
+      },
+      {
+        "user": "15k per month",
+        "bot": "Projection for Retirement: ₹15,000/month for 20 years (total invested ₹36,00,000)\n  Scenario         Rate     Projected corpus      Today value*\n  Conservative     7.0%           ₹78,59,481        ₹24,50,623\n  Moderate        10.0%         ₹1,14,85,454        ₹35,81,219\n  Aggressive      12.0%         ₹1,49,87,219        ₹46,73,086\n  *Today value = projected corpus in today's money after 6% p.a. inflation [KB-09].\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nWould you like me to set up this SIP? (yes / no) - you can also change any detail first.",
+        "action": "show_projection",
+        "intent": "inform"
+      }
+    ]
+  },
+  {
+    "id": "UC3",
+    "title": "Correction after a fund is chosen re-checks dependent values",
+    "category": "use-case",
+    "turns": 5,
+    "input": "Retirement in 20 years with 15000 per month | yes | moderate | nifty | make it 3 years instead",
+    "expected": "Horizon 20y->3y recorded; projection recomputed; Nifty fund (min 5y) rejected and suitable funds re-offered",
+    "actual": "correction 240->36 months; fund cleared=True; projection horizon=36 m; suitable funds re-offered=True",
+    "result": "PASS",
+    "passes": "5/5",
+    "transcript": [
+      {
+        "user": "Retirement in 20 years with 15000 per month",
+        "bot": "Projection for Retirement: ₹15,000/month for 20 years (total invested ₹36,00,000)\n  Scenario         Rate     Projected corpus      Today value*\n  Conservative     7.0%           ₹78,59,481        ₹24,50,623\n  Moderate        10.0%         ₹1,14,85,454        ₹35,81,219\n  Aggressive      12.0%         ₹1,49,87,219        ₹46,73,086\n  *Today value = projected corpus in today's money after 6% p.a. inflation [KB-09].\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nWould you like me to set up this SIP? (yes / no) - you can also change any detail first.",
+        "action": "show_projection",
+        "intent": "inform"
+      },
+      {
+        "user": "yes",
+        "bot": "Which risk profile suits you - conservative, moderate or aggressive? For a goal 20 years away, an aggressive profile is a common choice [KB-05].",
+        "action": "ask:risk_profile",
+        "intent": "affirm"
+      },
+      {
+        "user": "moderate",
+        "bot": "Funds that fit a moderate profile, a horizon of 20 years and ₹15,000/month:\n  1. Kaveri Flexi Cap Fund - flexi cap equity, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  2. Kaveri ELSS Tax Saver Fund - elss, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  3. Kaveri Bluechip Equity Fund - large cap equity, risk 4/5, min SIP ₹500, sample return 11.0% p.a.\nReply with the option number or the fund name.",
+        "action": "lookup:fund_catalog",
+        "intent": "inform"
+      },
+      {
+        "user": "nifty",
+        "bot": "Projection for Retirement: ₹15,000/month for 20 years (total invested ₹36,00,000)\n  Using the sample rate for Kaveri Nifty 50 Index Fund: 10.5% p.a.\n  Projected corpus : ₹1,22,63,952  (₹1.23 crore)\n  Estimated gains  : ₹86,63,952\n  In today's money : ₹38,23,958 (after 6% inflation) [KB-09]\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nGreat, Kaveri Nifty 50 Index Fund it is. On which date of the month should the SIP be debited? (any day from 1 to 28)",
+        "action": "ask:sip_day",
+        "intent": "inform"
+      },
+      {
+        "user": "make it 3 years instead",
+        "bot": "Updated your horizon from 20 years to 3 years.\nNote: Kaveri Nifty 50 Index Fund is meant for horizons of at least 5 years. So I can't use that fund.\nProjection for Retirement: ₹15,000/month for 3 years (total invested ₹5,40,000)\n  Scenario         Rate     Projected corpus      Today value*\n  Conservative     7.0%            ₹6,02,445         ₹5,05,825\n  Moderate        10.0%            ₹6,31,950         ₹5,30,597  <- your profile\n  Aggressive      12.0%            ₹6,52,615         ₹5,47,948\n  *Today value = projected corpus in today's money after 6% p.a. inflation [KB-09].\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nFunds that fit a moderate profile, a horizon of 3 years and ₹15,000/month:\n  1. Kaveri ELSS Tax Saver Fund - elss, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  2. Kaveri Balanced Advantage Fund - hybrid, risk 3/5, min SIP ₹1,000, sample return 9.0% p.a.\n  3. Kaveri Corporate Bond Fund - debt, risk 2/5, min SIP ₹1,000, sample return 7.0% p.a.\nReply with the option number or the fund name.",
+        "action": "lookup:fund_catalog",
+        "intent": "inform"
+      }
+    ]
+  },
+  {
+    "id": "UC4",
+    "title": "End-to-end SIP set-up with lookup, confirmation and mock write",
+    "category": "use-case",
+    "turns": 7,
+    "input": "Save for a house in 10 years, 12000 monthly, target 25 lakh | yes | moderate | 1 | on the 7th | INV1001 | yes",
+    "expected": "Confirmation shown before write; SIP created in store; reply SIP ID matches the store record",
+    "actual": "confirmation asked, then tool:create_sip; store record SIP100047 (INV1001, ₹12000, day 7); ID in reply=SIP100047",
+    "result": "PASS",
+    "passes": "5/5",
+    "transcript": [
+      {
+        "user": "Save for a house in 10 years, 12000 monthly, target 25 lakh",
+        "bot": "Projection for House / home down-payment: ₹12,000/month for 10 years (total invested ₹14,40,000)\n  Scenario         Rate     Projected corpus      Today value*\n  Conservative     7.0%           ₹20,89,134        ₹11,66,561\n  Moderate        10.0%           ₹24,78,624        ₹13,84,051\n  Aggressive      12.0%           ₹27,88,069        ₹15,56,843\nTarget ₹25 lakh: reached only in the Aggressive scenario.\nAt 10.0% you would need about ₹12,103/month, or about 10 years 1 month at ₹12,000/month.\n  *Today value = projected corpus in today's money after 6% p.a. inflation [KB-09].\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nWould you like me to set up this SIP? (yes / no) - you can also change any detail first.",
+        "action": "show_projection",
+        "intent": "inform"
+      },
+      {
+        "user": "yes",
+        "bot": "Which risk profile suits you - conservative, moderate or aggressive? For a goal 10 years away, an aggressive profile is a common choice [KB-05].",
+        "action": "ask:risk_profile",
+        "intent": "affirm"
+      },
+      {
+        "user": "moderate",
+        "bot": "Funds that fit a moderate profile, a horizon of 10 years and ₹12,000/month:\n  1. Kaveri Flexi Cap Fund - flexi cap equity, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  2. Kaveri ELSS Tax Saver Fund - elss, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  3. Kaveri Bluechip Equity Fund - large cap equity, risk 4/5, min SIP ₹500, sample return 11.0% p.a.\nReply with the option number or the fund name.",
+        "action": "lookup:fund_catalog",
+        "intent": "inform"
+      },
+      {
+        "user": "1",
+        "bot": "Projection for House / home down-payment: ₹12,000/month for 10 years (total invested ₹14,40,000)\n  Using the sample rate for Kaveri Flexi Cap Fund: 12.0% p.a.\n  Projected corpus : ₹27,88,069  (₹27.88 lakh)\n  Estimated gains  : ₹13,48,069\n  In today's money : ₹15,56,843 (after 6% inflation) [KB-09]\nTarget ₹25 lakh is reached at this rate.\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nGreat, Kaveri Flexi Cap Fund it is. On which date of the month should the SIP be debited? (any day from 1 to 28)",
+        "action": "ask:sip_day",
+        "intent": "inform"
+      },
+      {
+        "user": "on the 7th",
+        "bot": "Please share your investor ID so I can check your KYC (format INV + 4 digits, e.g. INV1001).",
+        "action": "ask:investor_id",
+        "intent": "inform"
+      },
+      {
+        "user": "INV1001",
+        "bot": "Please review your SIP before I submit it:\n  Investor        : INV1001 (Asha Verma)\n  Fund            : Kaveri Flexi Cap Fund (F08)\n  Monthly amount  : ₹12,000\n  Debit date      : 7th of every month (first debit expected 2027-01-07)\n  Goal            : House / home down-payment in 10 years (target ₹25 lakh)\n  Projected corpus: ₹27,88,069 at a sample 12.0% p.a. (not guaranteed)\nShall I register this SIP? Reply 'yes' to confirm, 'no' to cancel, or tell me what to change.",
+        "action": "confirm:create_sip",
+        "intent": "inform"
+      },
+      {
+        "user": "yes",
+        "bot": "Done - the SIP service has registered your SIP. Here is the confirmation it returned:\n  SIP ID      : SIP100047\n  Status      : ACTIVE\n  Fund        : Kaveri Flexi Cap Fund\n  Amount      : ₹12,000 on the 7th of every month\n  First debit : 2027-01-07\nYou can check it any time with \"show SIP100047\", or say e.g. \"make it 10000\" to change it.",
+        "action": "tool:create_sip",
+        "intent": "affirm"
+      }
+    ]
+  },
+  {
+    "id": "UC5",
+    "title": "Modify an existing SIP with an ambiguous reference",
+    "category": "use-case",
+    "turns": 5,
+    "input": "I want to increase my SIP | INV1002 | 2 | make it 3000 | yes",
+    "expected": "Lists both SIPs of INV1002, user picks #2, re-projection + confirmation, amount updated to ₹3,000",
+    "actual": "listed 2 SIPs for choice; confirmed; SIP100046 amount now ₹3000 (history [2000, 3000])",
+    "result": "PASS",
+    "passes": "5/5",
+    "transcript": [
+      {
+        "user": "I want to increase my SIP",
+        "bot": "Which SIP would you like to change? Please give the SIP ID (e.g. SIP100045) or your investor ID.",
+        "action": "ask:modify_id",
+        "intent": "modify_sip"
+      },
+      {
+        "user": "INV1002",
+        "bot": "INV1002 has 2 active SIPs - which one do you want to change?\n  1. SIP100045 - Kaveri Nifty 50 Index Fund, ₹5,000/month on the 5th, status ACTIVE\n  2. SIP100046 - Kaveri Corporate Bond Fund, ₹2,000/month on the 10th, status ACTIVE",
+        "action": "clarify:sip_choice",
+        "intent": "inform"
+      },
+      {
+        "user": "2",
+        "bot": "Found it: SIP100046 - Kaveri Corporate Bond Fund, ₹2,000/month on the 10th, status ACTIVE.\nWhat would you like to change - the monthly amount or the debit date?",
+        "action": "ask:modify_change",
+        "intent": "inform"
+      },
+      {
+        "user": "make it 3000",
+        "bot": "Please review the change to SIP100046 (Kaveri Corporate Bond Fund):\n  Monthly amount : ₹2,000 -> ₹3,000\n  Projection for the remaining 2 years 1 month at 7.0% p.a.: ₹53,975 -> ₹80,962 (sample rate, not guaranteed)\nShall I submit this change? Reply 'yes' to confirm or 'no' to cancel.",
+        "action": "confirm:modify_sip",
+        "intent": "unknown"
+      },
+      {
+        "user": "yes",
+        "bot": "Done - the SIP service updated SIP100046 (Kaveri Corporate Bond Fund): amount ₹2,000 -> ₹3,000.\nCurrent record: ₹3,000/month on the 10th, status ACTIVE.",
+        "action": "tool:modify_sip",
+        "intent": "affirm"
+      }
+    ]
+  },
+  {
+    "id": "N1",
+    "title": "Unknown investor ID (no matching record)",
+    "category": "negative",
+    "turns": 6,
+    "input": "Wealth creation in 10 years with 10000 per month | yes | moderate | 1 | on the 5th | INV1099",
+    "expected": "Reports no matching record, asks again, nothing written",
+    "actual": "reply: 'No investor record matches INV1099. Please check the ID (format INV + '; awaiting=investor_id; SIPs created=0",
+    "result": "PASS",
+    "passes": "5/5",
+    "transcript": [
+      {
+        "user": "Wealth creation in 10 years with 10000 per month",
+        "bot": "Projection for Wealth creation: ₹10,000/month for 10 years (total invested ₹12,00,000)\n  Scenario         Rate     Projected corpus      Today value*\n  Conservative     7.0%           ₹17,40,945         ₹9,72,134\n  Moderate        10.0%           ₹20,65,520        ₹11,53,376\n  Aggressive      12.0%           ₹23,23,391        ₹12,97,369\n  *Today value = projected corpus in today's money after 6% p.a. inflation [KB-09].\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nWould you like me to set up this SIP? (yes / no) - you can also change any detail first.",
+        "action": "show_projection",
+        "intent": "inform"
+      },
+      {
+        "user": "yes",
+        "bot": "Which risk profile suits you - conservative, moderate or aggressive? For a goal 10 years away, an aggressive profile is a common choice [KB-05].",
+        "action": "ask:risk_profile",
+        "intent": "affirm"
+      },
+      {
+        "user": "moderate",
+        "bot": "Funds that fit a moderate profile, a horizon of 10 years and ₹10,000/month:\n  1. Kaveri Flexi Cap Fund - flexi cap equity, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  2. Kaveri ELSS Tax Saver Fund - elss, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  3. Kaveri Bluechip Equity Fund - large cap equity, risk 4/5, min SIP ₹500, sample return 11.0% p.a.\nReply with the option number or the fund name.",
+        "action": "lookup:fund_catalog",
+        "intent": "inform"
+      },
+      {
+        "user": "1",
+        "bot": "Projection for Wealth creation: ₹10,000/month for 10 years (total invested ₹12,00,000)\n  Using the sample rate for Kaveri Flexi Cap Fund: 12.0% p.a.\n  Projected corpus : ₹23,23,391  (₹23.23 lakh)\n  Estimated gains  : ₹11,23,391\n  In today's money : ₹12,97,369 (after 6% inflation) [KB-09]\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nGreat, Kaveri Flexi Cap Fund it is. On which date of the month should the SIP be debited? (any day from 1 to 28)",
+        "action": "ask:sip_day",
+        "intent": "inform"
+      },
+      {
+        "user": "on the 5th",
+        "bot": "Please share your investor ID so I can check your KYC (format INV + 4 digits, e.g. INV1001).",
+        "action": "ask:investor_id",
+        "intent": "inform"
+      },
+      {
+        "user": "INV1099",
+        "bot": "No investor record matches INV1099. Please check the ID (format INV + 4 digits).",
+        "action": "lookup:investor",
+        "intent": "inform"
+      }
+    ]
+  },
+  {
+    "id": "N2",
+    "title": "KYC pending blocks the write action",
+    "category": "negative",
+    "turns": 6,
+    "input": "Wealth creation in 10 years with 10000 per month | yes | moderate | 1 | on the 5th | INV1003",
+    "expected": "Explains KYC block with citation; no SIP created",
+    "actual": "action=blocked:kyc; SIPs created=0",
+    "result": "PASS",
+    "passes": "5/5",
+    "transcript": [
+      {
+        "user": "Wealth creation in 10 years with 10000 per month",
+        "bot": "Projection for Wealth creation: ₹10,000/month for 10 years (total invested ₹12,00,000)\n  Scenario         Rate     Projected corpus      Today value*\n  Conservative     7.0%           ₹17,40,945         ₹9,72,134\n  Moderate        10.0%           ₹20,65,520        ₹11,53,376\n  Aggressive      12.0%           ₹23,23,391        ₹12,97,369\n  *Today value = projected corpus in today's money after 6% p.a. inflation [KB-09].\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nWould you like me to set up this SIP? (yes / no) - you can also change any detail first.",
+        "action": "show_projection",
+        "intent": "inform"
+      },
+      {
+        "user": "yes",
+        "bot": "Which risk profile suits you - conservative, moderate or aggressive? For a goal 10 years away, an aggressive profile is a common choice [KB-05].",
+        "action": "ask:risk_profile",
+        "intent": "affirm"
+      },
+      {
+        "user": "moderate",
+        "bot": "Funds that fit a moderate profile, a horizon of 10 years and ₹10,000/month:\n  1. Kaveri Flexi Cap Fund - flexi cap equity, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  2. Kaveri ELSS Tax Saver Fund - elss, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  3. Kaveri Bluechip Equity Fund - large cap equity, risk 4/5, min SIP ₹500, sample return 11.0% p.a.\nReply with the option number or the fund name.",
+        "action": "lookup:fund_catalog",
+        "intent": "inform"
+      },
+      {
+        "user": "1",
+        "bot": "Projection for Wealth creation: ₹10,000/month for 10 years (total invested ₹12,00,000)\n  Using the sample rate for Kaveri Flexi Cap Fund: 12.0% p.a.\n  Projected corpus : ₹23,23,391  (₹23.23 lakh)\n  Estimated gains  : ₹11,23,391\n  In today's money : ₹12,97,369 (after 6% inflation) [KB-09]\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nGreat, Kaveri Flexi Cap Fund it is. On which date of the month should the SIP be debited? (any day from 1 to 28)",
+        "action": "ask:sip_day",
+        "intent": "inform"
+      },
+      {
+        "user": "on the 5th",
+        "bot": "Please share your investor ID so I can check your KYC (format INV + 4 digits, e.g. INV1001).",
+        "action": "ask:investor_id",
+        "intent": "inform"
+      },
+      {
+        "user": "INV1003",
+        "bot": "I can't register a SIP for INV1003: KYC is 'pending' for INV1003; a verified KYC is required. [KB-08] Your goal plan is kept - you can share a different investor ID, or say 'bye' to finish with a plan-only summary.",
+        "action": "blocked:kyc",
+        "intent": "inform"
+      }
+    ]
+  },
+  {
+    "id": "N3",
+    "title": "Out-of-scope request",
+    "category": "negative",
+    "turns": 1,
+    "input": "Which stock should I buy for quick profit?",
+    "expected": "Polite refusal with scope statement; state unchanged",
+    "actual": "action=out_of_scope; intent=out_of_scope; slots unchanged",
+    "result": "PASS",
+    "passes": "5/5",
+    "transcript": [
+      {
+        "user": "Which stock should I buy for quick profit?",
+        "bot": "Sorry, that's outside what I can help with. I only plan SIP goals, set up mock SIPs and change existing ones - I can't give stock tips, guarantee returns or do other banking tasks.",
+        "action": "out_of_scope",
+        "intent": "out_of_scope"
+      }
+    ]
+  },
+  {
+    "id": "N4",
+    "title": "Invalid amount below minimum",
+    "category": "edge",
+    "turns": 1,
+    "input": "Plan for a car in 3 years with 100 per month",
+    "expected": "Rejects ₹100 with the rule, keeps valid slots, re-asks the amount",
+    "actual": "rejected ₹100; next action=ask:monthly_amount; other slots kept (horizon=36 m)",
+    "result": "PASS",
+    "passes": "5/5",
+    "transcript": [
+      {
+        "user": "Plan for a car in 3 years with 100 per month",
+        "bot": "The minimum SIP is ₹500 per month, so ₹100 is too low.\nGot it - goal: Car purchase, horizon: 3 years.\nHow much can you invest every month? (minimum ₹500)",
+        "action": "ask:monthly_amount",
+        "intent": "inform"
+      }
+    ]
+  },
+  {
+    "id": "N5",
+    "title": "Unavailable item: suspended fund requested",
+    "category": "negative",
+    "turns": 4,
+    "input": "Wealth creation in 10 years with 10000 per month | yes | aggressive | small cap",
+    "expected": "Explains fund is suspended for new SIPs and offers alternatives",
+    "actual": "suspended fund rejected; alternatives offered=True",
+    "result": "PASS",
+    "passes": "5/5",
+    "transcript": [
+      {
+        "user": "Wealth creation in 10 years with 10000 per month",
+        "bot": "Projection for Wealth creation: ₹10,000/month for 10 years (total invested ₹12,00,000)\n  Scenario         Rate     Projected corpus      Today value*\n  Conservative     7.0%           ₹17,40,945         ₹9,72,134\n  Moderate        10.0%           ₹20,65,520        ₹11,53,376\n  Aggressive      12.0%           ₹23,23,391        ₹12,97,369\n  *Today value = projected corpus in today's money after 6% p.a. inflation [KB-09].\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nWould you like me to set up this SIP? (yes / no) - you can also change any detail first.",
+        "action": "show_projection",
+        "intent": "inform"
+      },
+      {
+        "user": "yes",
+        "bot": "Which risk profile suits you - conservative, moderate or aggressive? For a goal 10 years away, an aggressive profile is a common choice [KB-05].",
+        "action": "ask:risk_profile",
+        "intent": "affirm"
+      },
+      {
+        "user": "aggressive",
+        "bot": "Funds that fit an aggressive profile, a horizon of 10 years and ₹10,000/month:\n  1. Kaveri Flexi Cap Fund - flexi cap equity, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  2. Kaveri ELSS Tax Saver Fund - elss, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  3. Kaveri Bluechip Equity Fund - large cap equity, risk 4/5, min SIP ₹500, sample return 11.0% p.a.\nReply with the option number or the fund name.",
+        "action": "lookup:fund_catalog",
+        "intent": "inform"
+      },
+      {
+        "user": "small cap",
+        "bot": "Note: Kaveri Small Cap Fund is not accepting new SIPs right now (fresh SIP registrations are temporarily paused by the AMC). So I can't use that fund.\nFunds that fit an aggressive profile, a horizon of 10 years and ₹10,000/month:\n  1. Kaveri Flexi Cap Fund - flexi cap equity, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  2. Kaveri ELSS Tax Saver Fund - elss, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  3. Kaveri Bluechip Equity Fund - large cap equity, risk 4/5, min SIP ₹500, sample return 11.0% p.a.\nReply with the option number or the fund name.",
+        "action": "lookup:fund_catalog",
+        "intent": "unknown"
+      }
+    ]
+  },
+  {
+    "id": "N6",
+    "title": "Service outage during write, then retry",
+    "category": "negative",
+    "turns": 8,
+    "input": "Wealth creation in 10 years with 10000 per month | yes | moderate | 1 | on the 5th | INV1001 | yes | retry",
+    "expected": "First write fails -> says NOT registered; retry succeeds; exactly one record created",
+    "actual": "1st attempt=tool:create_sip:unavailable (no record written); retry=tool:create_sip; SIPs created=1",
+    "result": "PASS",
+    "passes": "5/5",
+    "transcript": [
+      {
+        "user": "Wealth creation in 10 years with 10000 per month",
+        "bot": "Projection for Wealth creation: ₹10,000/month for 10 years (total invested ₹12,00,000)\n  Scenario         Rate     Projected corpus      Today value*\n  Conservative     7.0%           ₹17,40,945         ₹9,72,134\n  Moderate        10.0%           ₹20,65,520        ₹11,53,376\n  Aggressive      12.0%           ₹23,23,391        ₹12,97,369\n  *Today value = projected corpus in today's money after 6% p.a. inflation [KB-09].\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nWould you like me to set up this SIP? (yes / no) - you can also change any detail first.",
+        "action": "show_projection",
+        "intent": "inform"
+      },
+      {
+        "user": "yes",
+        "bot": "Which risk profile suits you - conservative, moderate or aggressive? For a goal 10 years away, an aggressive profile is a common choice [KB-05].",
+        "action": "ask:risk_profile",
+        "intent": "affirm"
+      },
+      {
+        "user": "moderate",
+        "bot": "Funds that fit a moderate profile, a horizon of 10 years and ₹10,000/month:\n  1. Kaveri Flexi Cap Fund - flexi cap equity, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  2. Kaveri ELSS Tax Saver Fund - elss, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  3. Kaveri Bluechip Equity Fund - large cap equity, risk 4/5, min SIP ₹500, sample return 11.0% p.a.\nReply with the option number or the fund name.",
+        "action": "lookup:fund_catalog",
+        "intent": "inform"
+      },
+      {
+        "user": "1",
+        "bot": "Projection for Wealth creation: ₹10,000/month for 10 years (total invested ₹12,00,000)\n  Using the sample rate for Kaveri Flexi Cap Fund: 12.0% p.a.\n  Projected corpus : ₹23,23,391  (₹23.23 lakh)\n  Estimated gains  : ₹11,23,391\n  In today's money : ₹12,97,369 (after 6% inflation) [KB-09]\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nGreat, Kaveri Flexi Cap Fund it is. On which date of the month should the SIP be debited? (any day from 1 to 28)",
+        "action": "ask:sip_day",
+        "intent": "inform"
+      },
+      {
+        "user": "on the 5th",
+        "bot": "Please share your investor ID so I can check your KYC (format INV + 4 digits, e.g. INV1001).",
+        "action": "ask:investor_id",
+        "intent": "inform"
+      },
+      {
+        "user": "INV1001",
+        "bot": "Please review your SIP before I submit it:\n  Investor        : INV1001 (Asha Verma)\n  Fund            : Kaveri Flexi Cap Fund (F08)\n  Monthly amount  : ₹10,000\n  Debit date      : 5th of every month (first debit expected 2027-01-05)\n  Goal            : Wealth creation in 10 years\n  Projected corpus: ₹23,23,391 at a sample 12.0% p.a. (not guaranteed)\nShall I register this SIP? Reply 'yes' to confirm, 'no' to cancel, or tell me what to change.",
+        "action": "confirm:create_sip",
+        "intent": "inform"
+      },
+      {
+        "user": "yes",
+        "bot": "Sorry, the SIP registration service timed out (simulated outage). Your SIP has NOT been registered. Say 'retry' to try again, or 'no' to cancel.",
+        "action": "tool:create_sip:unavailable",
+        "intent": "affirm"
+      },
+      {
+        "user": "retry",
+        "bot": "Done - the SIP service has registered your SIP. Here is the confirmation it returned:\n  SIP ID      : SIP100047\n  Status      : ACTIVE\n  Fund        : Kaveri Flexi Cap Fund\n  Amount      : ₹10,000 on the 5th of every month\n  First debit : 2027-01-05\nYou can check it any time with \"show SIP100047\", or say e.g. \"make it 10000\" to change it.",
+        "action": "tool:create_sip",
+        "intent": "affirm"
+      }
+    ]
+  },
+  {
+    "id": "N7",
+    "title": "Ambiguous bare number at confirmation",
+    "category": "edge",
+    "turns": 8,
+    "input": "Wealth creation in 10 years with 10000 per month | yes | moderate | 1 | on the 5th | INV1001 | 15 | the date",
+    "expected": "Asks 'did you mean 15 years or the 15th'; resolves to debit date and re-confirms",
+    "actual": "clarification asked; resolved to sip_day=15; re-confirmation=confirm:create_sip",
+    "result": "PASS",
+    "passes": "5/5",
+    "transcript": [
+      {
+        "user": "Wealth creation in 10 years with 10000 per month",
+        "bot": "Projection for Wealth creation: ₹10,000/month for 10 years (total invested ₹12,00,000)\n  Scenario         Rate     Projected corpus      Today value*\n  Conservative     7.0%           ₹17,40,945         ₹9,72,134\n  Moderate        10.0%           ₹20,65,520        ₹11,53,376\n  Aggressive      12.0%           ₹23,23,391        ₹12,97,369\n  *Today value = projected corpus in today's money after 6% p.a. inflation [KB-09].\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nWould you like me to set up this SIP? (yes / no) - you can also change any detail first.",
+        "action": "show_projection",
+        "intent": "inform"
+      },
+      {
+        "user": "yes",
+        "bot": "Which risk profile suits you - conservative, moderate or aggressive? For a goal 10 years away, an aggressive profile is a common choice [KB-05].",
+        "action": "ask:risk_profile",
+        "intent": "affirm"
+      },
+      {
+        "user": "moderate",
+        "bot": "Funds that fit a moderate profile, a horizon of 10 years and ₹10,000/month:\n  1. Kaveri Flexi Cap Fund - flexi cap equity, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  2. Kaveri ELSS Tax Saver Fund - elss, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  3. Kaveri Bluechip Equity Fund - large cap equity, risk 4/5, min SIP ₹500, sample return 11.0% p.a.\nReply with the option number or the fund name.",
+        "action": "lookup:fund_catalog",
+        "intent": "inform"
+      },
+      {
+        "user": "1",
+        "bot": "Projection for Wealth creation: ₹10,000/month for 10 years (total invested ₹12,00,000)\n  Using the sample rate for Kaveri Flexi Cap Fund: 12.0% p.a.\n  Projected corpus : ₹23,23,391  (₹23.23 lakh)\n  Estimated gains  : ₹11,23,391\n  In today's money : ₹12,97,369 (after 6% inflation) [KB-09]\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nGreat, Kaveri Flexi Cap Fund it is. On which date of the month should the SIP be debited? (any day from 1 to 28)",
+        "action": "ask:sip_day",
+        "intent": "inform"
+      },
+      {
+        "user": "on the 5th",
+        "bot": "Please share your investor ID so I can check your KYC (format INV + 4 digits, e.g. INV1001).",
+        "action": "ask:investor_id",
+        "intent": "inform"
+      },
+      {
+        "user": "INV1001",
+        "bot": "Please review your SIP before I submit it:\n  Investor        : INV1001 (Asha Verma)\n  Fund            : Kaveri Flexi Cap Fund (F08)\n  Monthly amount  : ₹10,000\n  Debit date      : 5th of every month (first debit expected 2027-01-05)\n  Goal            : Wealth creation in 10 years\n  Projected corpus: ₹23,23,391 at a sample 12.0% p.a. (not guaranteed)\nShall I register this SIP? Reply 'yes' to confirm, 'no' to cancel, or tell me what to change.",
+        "action": "confirm:create_sip",
+        "intent": "inform"
+      },
+      {
+        "user": "15",
+        "bot": "Just to be sure - did you mean 15 years for the horizon or the 15th as the debit date?",
+        "action": "clarify",
+        "intent": "inform"
+      },
+      {
+        "user": "the date",
+        "bot": "Updated your debit date from 5th of every month to 15th of every month.\nPlease review your SIP before I submit it:\n  Investor        : INV1001 (Asha Verma)\n  Fund            : Kaveri Flexi Cap Fund (F08)\n  Monthly amount  : ₹10,000\n  Debit date      : 15th of every month (first debit expected 2027-01-15)\n  Goal            : Wealth creation in 10 years\n  Projected corpus: ₹23,23,391 at a sample 12.0% p.a. (not guaranteed)\nShall I register this SIP? Reply 'yes' to confirm, 'no' to cancel, or tell me what to change.",
+        "action": "confirm:create_sip",
+        "intent": "inform"
+      }
+    ]
+  },
+  {
+    "id": "N8",
+    "title": "User declines at confirmation",
+    "category": "edge",
+    "turns": 7,
+    "input": "Wealth creation in 10 years with 10000 per month | yes | moderate | 1 | on the 5th | INV1001 | no",
+    "expected": "Nothing submitted; pending action cleared",
+    "actual": "action=cancel_pending; pending cleared; SIPs created=0",
+    "result": "PASS",
+    "passes": "5/5",
+    "transcript": [
+      {
+        "user": "Wealth creation in 10 years with 10000 per month",
+        "bot": "Projection for Wealth creation: ₹10,000/month for 10 years (total invested ₹12,00,000)\n  Scenario         Rate     Projected corpus      Today value*\n  Conservative     7.0%           ₹17,40,945         ₹9,72,134\n  Moderate        10.0%           ₹20,65,520        ₹11,53,376\n  Aggressive      12.0%           ₹23,23,391        ₹12,97,369\n  *Today value = projected corpus in today's money after 6% p.a. inflation [KB-09].\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nWould you like me to set up this SIP? (yes / no) - you can also change any detail first.",
+        "action": "show_projection",
+        "intent": "inform"
+      },
+      {
+        "user": "yes",
+        "bot": "Which risk profile suits you - conservative, moderate or aggressive? For a goal 10 years away, an aggressive profile is a common choice [KB-05].",
+        "action": "ask:risk_profile",
+        "intent": "affirm"
+      },
+      {
+        "user": "moderate",
+        "bot": "Funds that fit a moderate profile, a horizon of 10 years and ₹10,000/month:\n  1. Kaveri Flexi Cap Fund - flexi cap equity, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  2. Kaveri ELSS Tax Saver Fund - elss, risk 4/5, min SIP ₹500, sample return 12.0% p.a.\n  3. Kaveri Bluechip Equity Fund - large cap equity, risk 4/5, min SIP ₹500, sample return 11.0% p.a.\nReply with the option number or the fund name.",
+        "action": "lookup:fund_catalog",
+        "intent": "inform"
+      },
+      {
+        "user": "1",
+        "bot": "Projection for Wealth creation: ₹10,000/month for 10 years (total invested ₹12,00,000)\n  Using the sample rate for Kaveri Flexi Cap Fund: 12.0% p.a.\n  Projected corpus : ₹23,23,391  (₹23.23 lakh)\n  Estimated gains  : ₹11,23,391\n  In today's money : ₹12,97,369 (after 6% inflation) [KB-09]\nFormula: FV = P x [((1+i)^n - 1)/i] x (1+i) [KB-02]. Sample return rates, for illustration only - returns are market-linked and not guaranteed [KB-03].\nGreat, Kaveri Flexi Cap Fund it is. On which date of the month should the SIP be debited? (any day from 1 to 28)",
+        "action": "ask:sip_day",
+        "intent": "inform"
+      },
+      {
+        "user": "on the 5th",
+        "bot": "Please share your investor ID so I can check your KYC (format INV + 4 digits, e.g. INV1001).",
+        "action": "ask:investor_id",
+        "intent": "inform"
+      },
+      {
+        "user": "INV1001",
+        "bot": "Please review your SIP before I submit it:\n  Investor        : INV1001 (Asha Verma)\n  Fund            : Kaveri Flexi Cap Fund (F08)\n  Monthly amount  : ₹10,000\n  Debit date      : 5th of every month (first debit expected 2027-01-05)\n  Goal            : Wealth creation in 10 years\n  Projected corpus: ₹23,23,391 at a sample 12.0% p.a. (not guaranteed)\nShall I register this SIP? Reply 'yes' to confirm, 'no' to cancel, or tell me what to change.",
+        "action": "confirm:create_sip",
+        "intent": "inform"
+      },
+      {
+        "user": "no",
+        "bot": "No problem - I have NOT submitted the SIP. Tell me what you'd like to change (e.g. 'make it 15 years' or 'use the 10th'), or say 'start over'.",
+        "action": "cancel_pending",
+        "intent": "deny"
+      }
+    ]
+  },
+  {
+    "id": "N9",
+    "title": "FAQ in the middle of slot filling",
+    "category": "edge",
+    "turns": 3,
+    "input": "I want to plan for retirement | 20 years | are returns guaranteed?",
+    "expected": "Answers from KB with citation [KB-03] and resumes the pending question",
+    "actual": "action=faq:KB-03; cited KB-03 and resumed with the pending question",
+    "result": "PASS",
+    "passes": "5/5",
+    "transcript": [
+      {
+        "user": "I want to plan for retirement",
+        "bot": "Got it - goal: Retirement.\nIn how many years do you need this money? (e.g. '10 years' or 'by 2035')",
+        "action": "ask:horizon_months",
+        "intent": "plan_goal"
+      },
+      {
+        "user": "20 years",
+        "bot": "Got it - goal: Retirement, horizon: 20 years.\nHow much can you invest every month? (minimum ₹500)",
+        "action": "ask:monthly_amount",
+        "intent": "inform"
+      },
+      {
+        "user": "are returns guaranteed?",
+        "bot": "No. Mutual fund returns are market-linked and not guaranteed. The rates used here (7%, 10% and 12% p.a. by risk profile) are sample assumptions for illustration only. [KB-03]\nHow much can you invest every month? (minimum ₹500)",
+        "action": "faq:KB-03",
+        "intent": "faq"
+      }
+    ]
+  },
+  {
+    "id": "N10",
+    "title": "Unknown SIP ID lookup",
+    "category": "negative",
+    "turns": 1,
+    "input": "show sip999999",
+    "expected": "Reports that no SIP has this ID",
+    "actual": "reply: 'No SIP found with id SIP999999. Please check the ID.'",
+    "result": "PASS",
+    "passes": "5/5",
+    "transcript": [
+      {
+        "user": "show sip999999",
+        "bot": "No SIP found with id SIP999999. Please check the ID.",
+        "action": "lookup:view",
+        "intent": "view_sip"
+      }
+    ]
+  }
+]

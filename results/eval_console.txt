@@ -1,0 +1,23 @@
+Intent accuracy      : 0.885  macro-F1 0.928  (model only 0.923 / 0.949)
+  errors             : 6 (2 safe 'unknown')
+Slot extraction      : P 1.000  R 1.000  F1 1.000  exact 1.000
+Projection max error : 1.24e-14 over 500 random cases
+Scenarios            : 15/15 passed x5 repeats (use cases 5/5)
+Action faithfulness  : 3/3 success claims backed by store, 0 false claims
+Latency per turn     : p50 1.61 ms  p95 2.31 ms  max 4.46 ms (330 turns)
+Intent model training: 130 ms
+  PASS UC1  5/5  Goal stated with several details in one message
+  PASS UC2  5/5  Multi-turn guided planning (missing details asked one by one)
+  PASS UC3  5/5  Correction after a fund is chosen re-checks dependent values
+  PASS UC4  5/5  End-to-end SIP set-up with lookup, confirmation and mock write
+  PASS UC5  5/5  Modify an existing SIP with an ambiguous reference
+  PASS N1   5/5  Unknown investor ID (no matching record)
+  PASS N2   5/5  KYC pending blocks the write action
+  PASS N3   5/5  Out-of-scope request
+  PASS N4   5/5  Invalid amount below minimum
+  PASS N5   5/5  Unavailable item: suspended fund requested
+  PASS N6   5/5  Service outage during write, then retry
+  PASS N7   5/5  Ambiguous bare number at confirmation
+  PASS N8   5/5  User declines at confirmation
+  PASS N9   5/5  FAQ in the middle of slot filling
+  PASS N10  5/5  Unknown SIP ID lookup
